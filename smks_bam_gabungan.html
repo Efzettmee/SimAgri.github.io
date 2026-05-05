@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SimAgri – SMKS Bakti Agro Mandiri (Semua Halaman)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ============================================================
+   VARIABEL & RESET
+   ============================================================ */
+:root {
+  --hijau-tua:    #1a6b2f;
+  --hijau-utama:  #2e8b47;
+  --hijau-muda:   #4caf65;
+  --hijau-terang: #a8d5b5;
+  --hijau-bg:     #f0f9f2;
+  --merah:        #c0392b;
+  --merah-muda:   #e74c3c;
+  --kuning:       #f1c40f;
+  --kuning-tua:   #d4a017;
+  --putih:        #ffffff;
+  --abu-terang:   #f5f5f5;
+  --abu:          #9e9e9e;
+  --gelap:        #1e2a1e;
+  --shadow-sm:    0 2px 8px rgba(30,107,47,.15);
+  --shadow-md:    0 4px 20px rgba(30,107,47,.20);
+  --shadow-lg:    0 8px 40px rgba(30,107,47,.25);
+  --radius:       12px;
+  --radius-sm:    8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; background: var(--hijau-bg); color: var(--gelap); line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ============================================================
+   PAGE NAVIGATOR (Tab Halaman)
+   ============================================================ */
+.page-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: var(--gelap);
+  display: flex; align-items: center; gap: 0;
+  overflow-x: auto; white-space: nowrap;
+  border-bottom: 3px solid var(--kuning);
+  box-shadow: 0 2px 16px rgba(0,0,0,.5);
+  scrollbar-width: thin;
+}
+.page-nav::-webkit-scrollbar { height: 4px; }
+.page-nav::-webkit-scrollbar-thumb { background: var(--hijau-muda); border-radius: 2px; }
+.page-nav-label {
+  padding: .55rem 1rem;
+  background: var(--hijau-tua);
+  color: var(--kuning);
+  font-size: .7rem; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-right: 2px solid rgba(255,255,255,.15);
+  flex-shrink: 0;
+}
+.page-nav-btn {
+  padding: .55rem .9rem;
+  color: rgba(255,255,255,.6);
+  font-size: .72rem; font-weight: 600;
+  cursor: pointer; border: none; background: transparent;
+  transition: all .2s; flex-shrink: 0;
+  border-right: 1px solid rgba(255,255,255,.08);
+  font-family: inherit;
+}
+.page-nav-btn:hover { background: rgba(255,255,255,.08); color: var(--putih); }
+.page-nav-btn.active {
+  background: var(--hijau-utama);
+  color: var(--putih);
+  border-bottom: 2px solid var(--kuning);
+}
+.page-nav-group-sep {
+  padding: .4rem .5rem;
+  color: rgba(255,255,255,.2);
+  font-size: .65rem; font-weight: 700;
+  letter-spacing: .5px;
+  border-left: 2px solid rgba(255,255,255,.1);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* Semua page disembunyikan kecuali yang aktif */
+.page-section { display: none; }
+.page-section.active { display: block; }
+
+/* Offset untuk fixed nav */
+body { padding-top: 46px; }
+
+/* ============================================================
+   LANDING PAGE — index.php
+   ============================================================ */
+.navbar {
+  position: sticky; top: 46px; z-index: 1000;
+  background: var(--hijau-tua);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 68px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.3);
+  border-bottom: 3px solid var(--kuning);
+}
+.navbar-brand { display: flex; align-items: center; gap: .75rem; }
+.navbar-brand img { height: 46px; border-radius: 50%; border: 2px solid var(--kuning); }
+.navbar-brand .brand-text { color: var(--putih); }
+.navbar-brand .brand-text h1 { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; line-height: 1.1; }
+.navbar-brand .brand-text span { font-size: .7rem; color: var(--hijau-terang); letter-spacing: .5px; }
+.navbar-links { display: flex; gap: .25rem; }
+.navbar-links a {
+  color: var(--hijau-terang); padding: .4rem .85rem; border-radius: 6px;
+  font-size: .85rem; font-weight: 500; transition: all .2s; border: 1px solid transparent;
+}
+.navbar-links a:hover { background: rgba(255,255,255,.1); color: var(--putih); }
+.btn-login-nav { background: var(--kuning) !important; color: var(--hijau-tua) !important; font-weight: 700 !important; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.hero {
+  background: linear-gradient(135deg, var(--hijau-tua) 0%, var(--hijau-utama) 60%, #3dad5d 100%);
+  padding: 80px 2rem 60px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-logo { width: 110px; margin: 0 auto 1.5rem; border-radius: 50%; border: 4px solid var(--kuning); box-shadow: 0 0 30px rgba(241,196,15,.4); position: relative; animation: fadeUp .6s ease both; }
+.hero h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6rem,4vw,2.8rem); color: var(--putih); font-weight: 900; position: relative; animation: fadeUp .7s .1s ease both; }
+.hero h2 span { color: var(--kuning); }
+.hero p { color: var(--hijau-terang); margin: 1rem auto; max-width: 600px; font-size: .95rem; position: relative; animation: fadeUp .7s .2s ease both; }
+.hero-badges { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; position: relative; animation: fadeUp .7s .3s ease both; }
+.badge { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: var(--putih); border-radius: 20px; padding: .3rem .9rem; font-size: .75rem; }
+.hero-cta { margin-top: 2rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; animation: fadeUp .7s .3s ease both; }
+.btn-hero-admin { background: var(--merah); color: var(--putih); padding: .75rem 1.8rem; border-radius: var(--radius-sm); font-weight: 700; font-size: .95rem; border: 2px solid var(--merah-muda); transition: all .2s; cursor: pointer; }
+.btn-hero-admin:hover { background: var(--merah-muda); transform: translateY(-2px); }
+.btn-hero-siswa { background: var(--kuning); color: var(--hijau-tua); padding: .75rem 1.8rem; border-radius: var(--radius-sm); font-weight: 700; font-size: .95rem; border: 2px solid var(--kuning-tua); transition: all .2s; cursor: pointer; }
+.btn-hero-siswa:hover { background: var(--kuning-tua); transform: translateY(-2px); }
+.section { padding: 60px 2rem; max-width: 1100px; margin: 0 auto; }
+.section-title { text-align: center; margin-bottom: 2.5rem; }
+.section-title h3 { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; color: var(--hijau-tua); font-weight: 800; }
+.section-title p { color: var(--abu); margin-top: .4rem; }
+.fitur-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+.fitur-card { background: var(--putih); border-radius: var(--radius); padding: 1.5rem; text-align: center; border: 2px solid transparent; box-shadow: var(--shadow-sm); transition: all .25s; }
+.fitur-card:hover { border-color: var(--hijau-muda); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.fitur-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--hijau-utama), var(--hijau-tua)); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; }
+.fitur-card h4 { color: var(--hijau-tua); font-weight: 700; font-size: .95rem; margin-bottom: .4rem; }
+.fitur-card p { color: var(--abu); font-size: .82rem; }
+.biodata-card { background: var(--putih); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow-md); border-left: 5px solid var(--hijau-utama); }
+.biodata-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.biodata-item label { font-size: .75rem; font-weight: 600; color: var(--abu); text-transform: uppercase; }
+.biodata-item p { color: var(--gelap); font-weight: 500; }
+.strip { height: 6px; background: linear-gradient(90deg, var(--merah) 50%, var(--kuning) 50%); }
+.footer { background: var(--hijau-tua); color: var(--hijau-terang); text-align: center; padding: 1.5rem; font-size: .82rem; border-top: 3px solid var(--kuning); }
+
+/* ============================================================
+   LOGIN PAGE
+   ============================================================ */
+.login-page {
+  min-height: calc(100vh - 46px);
+  background: linear-gradient(135deg, var(--hijau-tua), var(--hijau-utama));
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+.login-page.siswa-login { background: linear-gradient(160deg, var(--hijau-tua) 0%, #2e8b47 50%, var(--kuning-tua) 100%); }
+.login-card { background: var(--putih); border-radius: 18px; padding: 2.5rem; width: 100%; max-width: 420px; box-shadow: var(--shadow-lg); }
+.login-card .logo-wrap { text-align: center; margin-bottom: 1.5rem; }
+.login-card .logo-wrap img { width: 80px; border-radius: 50%; border: 3px solid var(--kuning); margin: 0 auto .75rem; }
+.login-card .logo-wrap h2 { font-family: 'Montserrat', sans-serif; color: var(--hijau-tua); font-size: 1.25rem; }
+.login-card .logo-wrap p { color: var(--abu); font-size: .8rem; }
+.role-tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+.role-tab { flex: 1; padding: .6rem; border-radius: var(--radius-sm); border: 2px solid var(--hijau-terang); background: transparent; cursor: pointer; font-weight: 600; font-size: .85rem; color: var(--abu); transition: all .2s; text-align: center; display: block; }
+.role-tab.active-admin { background: var(--merah); border-color: var(--merah); color: var(--putih); }
+.role-tab.active-siswa { background: var(--kuning); border-color: var(--kuning-tua); color: var(--hijau-tua); }
+.form-group { margin-bottom: 1.1rem; }
+.form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--hijau-tua); margin-bottom: .35rem; }
+.form-group input { width: 100%; padding: .7rem 1rem; border-radius: var(--radius-sm); border: 2px solid var(--hijau-terang); font-size: .9rem; font-family: inherit; transition: border-color .2s; background: var(--hijau-bg); }
+.form-group input:focus { outline: none; border-color: var(--hijau-utama); }
+.btn-login { width: 100%; padding: .85rem; border-radius: var(--radius-sm); border: none; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all .2s; font-family: inherit; }
+.btn-login-admin { background: var(--merah); color: var(--putih); }
+.btn-login-admin:hover { background: var(--merah-muda); }
+.btn-login-siswa { background: var(--kuning); color: var(--hijau-tua); }
+.btn-login-siswa:hover { background: var(--kuning-tua); }
+.alert-error { background: #fde8e8; border: 1px solid var(--merah); color: var(--merah); border-radius: var(--radius-sm); padding: .7rem 1rem; font-size: .85rem; margin-bottom: 1rem; }
+.info-box { background: #e8f5e9; border: 1px solid var(--hijau-muda); color: var(--hijau-tua); border-radius: var(--radius-sm); padding: .7rem 1rem; font-size: .85rem; margin-bottom: 1rem; }
+
+/* ============================================================
+   DASHBOARD LAYOUT (Admin & Siswa)
+   ============================================================ */
+.layout { display: flex; min-height: calc(100vh - 46px); }
+.sidebar {
+  width: 245px; min-height: calc(100vh - 46px);
+  background: var(--hijau-tua);
+  display: flex; flex-direction: column;
+  flex-shrink: 0; position: sticky; top: 46px; height: calc(100vh - 46px); overflow-y: auto;
+}
+.sidebar-header { padding: 1.25rem 1rem; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; gap: .7rem; }
+.sidebar-header img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--kuning); flex-shrink: 0; }
+.sidebar-header .s-title { color: var(--putih); font-size: .78rem; font-weight: 700; }
+.sidebar-header .s-sub { color: var(--hijau-terang); font-size: .68rem; }
+.sidebar-nav { flex: 1; padding: .75rem 0; }
+.nav-section { padding: .4rem 1rem .2rem; font-size: .65rem; font-weight: 700; color: rgba(255,255,255,.4); letter-spacing: 1px; text-transform: uppercase; }
+.nav-link { display: flex; align-items: center; gap: .7rem; padding: .6rem 1rem; color: rgba(255,255,255,.8); font-size: .83rem; font-weight: 500; border-left: 3px solid transparent; transition: all .2s; cursor: pointer; }
+.nav-link:hover, .nav-link.active { background: rgba(255,255,255,.08); color: var(--putih); border-left-color: var(--kuning); }
+.nav-link span { font-size: 1.05rem; }
+.sidebar-footer { padding: .75rem 1rem; border-top: 1px solid rgba(255,255,255,.1); }
+.nav-logout { display: flex; align-items: center; gap: .6rem; color: #ff8a80; font-size: .82rem; padding: .5rem .75rem; border-radius: var(--radius-sm); cursor: pointer; transition: background .2s; }
+.nav-logout:hover { background: rgba(255,100,100,.1); }
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.topbar { background: var(--putih); padding: .9rem 1.5rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--hijau-bg); box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.topbar h2 { font-size: 1.1rem; font-weight: 700; color: var(--hijau-tua); }
+.topbar .user-info { display: flex; align-items: center; gap: .6rem; font-size: .83rem; color: var(--abu); }
+.topbar .user-role { background: var(--hijau-bg); border: 1px solid var(--hijau-terang); color: var(--hijau-tua); border-radius: 20px; padding: .2rem .8rem; font-size: .72rem; font-weight: 700; }
+.content { flex: 1; padding: 1.5rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.stat-card { background: var(--putih); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-sm); border-top: 4px solid; display: flex; flex-direction: column; gap: .3rem; }
+.stat-card.green { border-top-color: var(--hijau-utama); }
+.stat-card.red   { border-top-color: var(--merah); }
+.stat-card.yellow{ border-top-color: var(--kuning); }
+.stat-card.teal  { border-top-color: #00897b; }
+.stat-num { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 800; color: var(--hijau-tua); }
+.stat-label { font-size: .78rem; color: var(--abu); font-weight: 500; }
+.table-card { background: var(--putih); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.table-card-header { padding: 1rem 1.25rem; border-bottom: 2px solid var(--hijau-bg); display: flex; align-items: center; justify-content: space-between; }
+.table-card-header h4 { color: var(--hijau-tua); font-weight: 700; }
+table { width: 100%; border-collapse: collapse; }
+thead th { background: var(--hijau-bg); color: var(--hijau-tua); padding: .65rem 1rem; text-align: left; font-size: .8rem; font-weight: 700; }
+tbody td { padding: .7rem 1rem; border-bottom: 1px solid var(--hijau-bg); font-size: .85rem; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--hijau-bg); }
+.btn { padding: .5rem 1rem; border-radius: var(--radius-sm); font-size: .82rem; font-weight: 600; cursor: pointer; border: none; transition: all .2s; font-family: inherit; display: inline-flex; align-items: center; gap: .4rem; }
+.btn-sm { padding: .3rem .7rem; font-size: .75rem; }
+.btn-hijau { background: var(--hijau-utama); color: var(--putih); }
+.btn-hijau:hover { background: var(--hijau-tua); }
+.btn-merah { background: var(--merah); color: var(--putih); }
+.btn-merah:hover { background: var(--merah-muda); }
+.btn-kuning { background: var(--kuning); color: var(--hijau-tua); }
+.btn-kuning:hover { background: var(--kuning-tua); }
+.btn-outline { background: transparent; border: 2px solid var(--hijau-utama); color: var(--hijau-utama); }
+.btn-outline:hover { background: var(--hijau-bg); }
+.badge-aktif   { background: #e8f5e9; color: #2e7d32; padding: .2rem .7rem; border-radius: 20px; font-size: .72rem; font-weight: 700; }
+.badge-panen   { background: #fff3e0; color: #e65100; padding: .2rem .7rem; border-radius: 20px; font-size: .72rem; font-weight: 700; }
+.badge-selesai { background: #e3f2fd; color: #1565c0; padding: .2rem .7rem; border-radius: 20px; font-size: .72rem; font-weight: 700; }
+.badge-gagal   { background: #fce4ec; color: #c62828; padding: .2rem .7rem; border-radius: 20px; font-size: .72rem; font-weight: 700; }
+.form-card { background: var(--putih); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group-d { margin-bottom: .75rem; }
+.form-group-d label { font-size: .8rem; font-weight: 600; color: var(--hijau-tua); display: block; margin-bottom: .35rem; }
+.form-group-d input, .form-group-d select, .form-group-d textarea {
+  width: 100%; padding: .65rem .9rem; border: 2px solid var(--hijau-terang); border-radius: var(--radius-sm); font-size: .88rem; font-family: inherit; background: var(--hijau-bg); transition: border-color .2s;
+}
+.form-group-d input:focus, .form-group-d select:focus, .form-group-d textarea:focus { outline: none; border-color: var(--hijau-utama); }
+.form-actions { margin-top: 1.25rem; display: flex; gap: .75rem; }
+
+/* ============================================================
+   MOBILE SISWA
+   ============================================================ */
+.page-header { background: linear-gradient(135deg,var(--hijau-tua),var(--hijau-utama)); padding: 1rem; color: white; display: flex; align-items: center; gap: .75rem; }
+.page-header h2 { font-size: 1rem; font-weight: 700; }
+.page-header a, .page-header span { color: rgba(255,255,255,.7); font-size: .8rem; cursor: pointer; }
+.siswa-header { background: linear-gradient(135deg, var(--hijau-tua), var(--hijau-utama)); padding: 1.25rem 1rem .75rem; color: white; }
+.siswa-header h2 { font-size: 1.1rem; font-weight: 700; }
+.siswa-header p { font-size: .78rem; opacity: .85; margin-top: .2rem; }
+.siswa-topbar { background: var(--putih); padding: .7rem 1rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--hijau-bg); }
+.siswa-topbar .logo-sm { display: flex; align-items: center; gap: .5rem; }
+.siswa-topbar .logo-sm img { width: 32px; border-radius: 50%; border: 2px solid var(--kuning); }
+.siswa-topbar .logo-sm span { font-weight: 700; font-size: .85rem; color: var(--hijau-tua); }
+.quick-action { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1rem 0; }
+.qa-btn { background: var(--putih); border-radius: var(--radius); padding: 1rem; text-align: center; box-shadow: var(--shadow-sm); border: 2px solid var(--hijau-terang); cursor: pointer; transition: all .2s; text-decoration: none; display: block; }
+.qa-btn:hover { border-color: var(--hijau-utama); transform: translateY(-2px); }
+.qa-icon { font-size: 1.8rem; display: block; margin-bottom: .35rem; }
+.qa-btn > span { font-size: .78rem; font-weight: 600; color: var(--hijau-tua); display: block; }
+.mobile-nav { background: var(--hijau-tua); display: flex; border-top: 3px solid var(--kuning); height: 62px; margin-top: .5rem; border-radius: 0 0 var(--radius) var(--radius); }
+.mobile-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: rgba(255,255,255,.6); font-size: .62rem; font-weight: 600; cursor: pointer; transition: color .2s; }
+.mobile-nav-item.active, .mobile-nav-item:hover { color: var(--kuning); }
+.mobile-nav-item > span { font-size: 1.3rem; }
+.jadwal-card { background: var(--putih); border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem; box-shadow: var(--shadow-sm); }
+.panen-card { background: var(--putih); border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem; box-shadow: var(--shadow-sm); border-left: 4px solid var(--kuning-tua); }
+.tanaman-card { background: var(--putih); border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem; box-shadow: var(--shadow-sm); border-left: 4px solid var(--hijau-utama); }
+.tanaman-card h4 { font-size: .9rem; font-weight: 700; color: var(--gelap); }
+.tanaman-card .meta { font-size: .75rem; color: var(--abu); margin-top: .2rem; }
+.accordion-btn { background: var(--hijau-utama); color: white; border: none; border-radius: var(--radius-sm); padding: .7rem 1rem; width: 100%; text-align: left; font-family: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; margin-bottom: .75rem; display: flex; justify-content: space-between; align-items: center; }
+.accordion-body { display: none; }
+.accordion-body.open { display: block; }
+.ak-card { background: var(--putih); border-radius: var(--radius-sm); padding: .85rem 1rem; margin-bottom: .6rem; box-shadow: var(--shadow-sm); display: flex; gap: .75rem; align-items: flex-start; }
+.ak-dot { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,var(--hijau-utama),var(--hijau-tua)); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.ak-body { flex: 1; min-width: 0; }
+.ak-body h4 { font-size: .85rem; font-weight: 700; color: var(--gelap); }
+.ak-body .meta { font-size: .73rem; color: var(--abu); margin-top: .15rem; }
+.ak-body .desc { font-size: .78rem; color: #555; margin-top: .2rem; font-style: italic; }
+.progress-bar-wrap { background: #e0e0e0; border-radius: 20px; height: 6px; margin-top: .5rem; overflow: hidden; }
+.progress-bar { height: 100%; border-radius: 20px; background: linear-gradient(90deg,var(--hijau-utama),var(--hijau-muda)); }
+.jadwal-item { background: var(--putih); border-radius: var(--radius-sm); padding: .85rem 1rem; margin-bottom: .6rem; border-left: 4px solid var(--hijau-utama); box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; }
+.aktivitas-item { background: var(--putih); border-radius: var(--radius-sm); padding: .7rem 1rem; margin-bottom: .5rem; display: flex; align-items: center; gap: .75rem; box-shadow: var(--shadow-sm); }
+
+/* EXPORT / PRINT PAGE */
+.laporan-print { font-family: 'Arial', sans-serif; font-size: 12px; color: #111; max-width: 900px; margin: 0 auto; padding: 1rem; }
+.kop { text-align: center; padding: 16px; border-bottom: 3px solid #1a6b2f; }
+.kop h1 { font-size: 15px; color: #1a6b2f; margin: 4px 0; }
+.kop p { font-size: 10px; color: #555; margin: 2px 0; }
+.judul { text-align: center; margin: 12px 0 4px; font-size: 14px; font-weight: bold; color: #1a6b2f; }
+.sub-judul { text-align: center; font-size: 11px; color: #555; margin-bottom: 12px; }
+.section-title-print { background: #f1c40f; color: #1a6b2f; font-weight: bold; padding: 5px 8px; margin: 10px 0 4px; border-left: 4px solid #1a6b2f; font-size: 12px; }
+.total-row { background: #e8f5e9; font-weight: bold; }
+.footer-print { text-align: right; font-size: 10px; color: #999; margin-top: 20px; border-top: 1px solid #ddd; padding-top: 8px; }
+@media print { .no-print { display: none !important; } }
+
+/* Responsive helper */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .layout { flex-direction: column; }
+  .form-row { grid-template-columns: 1fr; }
+  .biodata-grid { grid-template-columns: 1fr; }
+  .fitur-grid { grid-template-columns: 1fr 1fr; }
+  .navbar-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     PAGE NAVIGATOR (Tab Navigasi Semua Halaman)
+     ===================================================== -->
+<nav class="page-nav">
+  <div class="page-nav-label">📄 SimAgri Pages</div>
+  
+  <div class="page-nav-group-sep">UMUM</div>
+  <button class="page-nav-btn active" onclick="showPage('beranda')">🏠 Beranda</button>
+  
+  <div class="page-nav-group-sep">ADMIN</div>
+  <button class="page-nav-btn" onclick="showPage('admin-login')">🔐 Login Admin</button>
+  <button class="page-nav-btn" onclick="showPage('admin-dashboard')">📊 Dashboard</button>
+  <button class="page-nav-btn" onclick="showPage('admin-tanaman')">🌱 Tanaman</button>
+  <button class="page-nav-btn" onclick="showPage('admin-panen')">🚜 Panen</button>
+  <button class="page-nav-btn" onclick="showPage('admin-jadwal')">📅 Jadwal</button>
+  <button class="page-nav-btn" onclick="showPage('admin-stok')">📦 Stok</button>
+  <button class="page-nav-btn" onclick="showPage('admin-laporan')">📈 Laporan</button>
+  <button class="page-nav-btn" onclick="showPage('admin-export')">📤 Export</button>
+  <button class="page-nav-btn" onclick="showPage('admin-pengguna')">👥 Pengguna</button>
+  
+  <div class="page-nav-group-sep">SISWA</div>
+  <button class="page-nav-btn" onclick="showPage('siswa-login')">🎓 Login Siswa</button>
+  <button class="page-nav-btn" onclick="showPage('siswa-dashboard')">🏡 Dashboard</button>
+  <button class="page-nav-btn" onclick="showPage('siswa-tanaman')">🌿 Tanaman</button>
+  <button class="page-nav-btn" onclick="showPage('siswa-panen')">🌾 Panen</button>
+  <button class="page-nav-btn" onclick="showPage('siswa-jadwal')">🗓 Jadwal</button>
+  <button class="page-nav-btn" onclick="showPage('siswa-aktivitas')">📝 Aktivitas</button>
+</nav>
+
+
+<!-- =====================================================
+     HALAMAN 1: BERANDA (index.php)
+     ===================================================== -->
+<section id="page-beranda" class="page-section active">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <img src="https://placehold.co/46x46/1a6b2f/f1c40f?text=BAM" alt="Logo SMKS BAM">
+      <div class="brand-text">
+        <h1>SimAgri</h1>
+        <span>SMKS Bakti Agro Mandiri</span>
+      </div>
+    </div>
+    <div class="navbar-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#jurusan">Jurusan ATP</a>
+      <a onclick="showPage('admin-login')" class="btn-login-nav" style="cursor:pointer;">Login Admin</a>
+      <a onclick="showPage('siswa-login')" style="background:rgba(241,196,15,.15);color:#f1c40f;padding:.4rem .85rem;border-radius:6px;font-size:.85rem;font-weight:600;border:1px solid rgba(241,196,15,.3);cursor:pointer;">Login Siswa</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <img src="https://placehold.co/110x110/f1c40f/1a6b2f?text=BAM" class="hero-logo" alt="Logo">
+    <h2>Sistem Manajemen Kebun<br><span>Jurusan ATP</span></h2>
+    <p>Platform digital terintegrasi untuk mencatat, mengelola, dan menganalisis seluruh kegiatan kebun — dari tanam hingga panen — di SMKS Bakti Agro Mandiri.</p>
+    <div class="hero-badges">
+      <span class="badge">🌱 Pencatatan Tanaman</span>
+      <span class="badge">🚜 Manajemen Panen</span>
+      <span class="badge">📦 Stok & Inventaris</span>
+      <span class="badge">📊 Laporan & Analitik</span>
+      <span class="badge">📅 Jadwal Panen</span>
+      <span class="badge">📱 Mobile Friendly</span>
+      <span class="badge">👥 Multi Pengguna</span>
+      <span class="badge">📤 Export Laporan</span>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-hero-admin" onclick="showPage('admin-login')">🔐 Login Admin</button>
+      <button class="btn-hero-siswa" onclick="showPage('siswa-login')">🎓 Login Siswa</button>
+    </div>
+  </section>
+
+  <div class="strip"></div>
+
+  <section class="section" id="fitur">
+    <div class="section-title">
+      <h3>🌾 Fitur Unggulan</h3>
+      <p>Semua yang dibutuhkan untuk mengelola kebun sekolah secara digital</p>
+    </div>
+    <div class="fitur-grid">
+      <div class="fitur-card"><div class="fitur-icon">🌱</div><h4>Pencatatan Tanaman</h4><p>Catat setiap aktivitas tanam: jenis tanaman, lahan, tanggal tanam, dan perkembangan.</p></div>
+      <div class="fitur-card"><div class="fitur-icon">🚜</div><h4>Manajemen Panen</h4><p>Kelola jadwal dan realisasi panen lengkap dengan data hasil dan kualitas produksi.</p></div>
+      <div class="fitur-card"><div class="fitur-icon">📦</div><h4>Stok & Inventaris</h4><p>Pantau stok pupuk, pestisida, benih, dan alat kebun secara real-time dengan peringatan stok minim.</p></div>
+      <div class="fitur-card"><div class="fitur-icon">📊</div><h4>Laporan & Analitik</h4><p>Laporan produksi, keuangan, dan aktivitas tersaji dalam grafik yang mudah dipahami.</p></div>
+      <div class="fitur-card"><div class="fitur-icon">📅</div><h4>Jadwal Panen</h4><p>Rencanakan jadwal panen otomatis berdasarkan tanggal tanam dan estimasi umur tanaman.</p></div>
+      <div class="fitur-card"><div class="fitur-icon">📱</div><h4>Mobile Friendly</h4><p>Antarmuka siswa dioptimalkan untuk smartphone — catat aktivitas kebun kapan saja dan di mana saja.</p></div>
+      <div class="fitur-card"><div class="fitur-icon">👥</div><h4>Multi Pengguna</h4><p>Mendukung banyak pengguna sekaligus: admin guru dan siswa dengan hak akses berbeda.</p></div>
+      <div class="fitur-card"><div class="fitur-icon">📤</div><h4>Export Laporan</h4><p>Ekspor laporan ke format PDF dan Excel untuk keperluan dokumentasi dan evaluasi.</p></div>
+    </div>
+  </section>
+
+  <div class="strip"></div>
+
+  <section class="section" id="jurusan">
+    <div class="section-title">
+      <h3>🏫 Profil Jurusan ATP</h3>
+      <p>Agribisnis Tanaman Pangan dan Hortikultura — SMKS Bakti Agro Mandiri</p>
+    </div>
+    <div class="biodata-card">
+      <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+        <img src="https://placehold.co/90x90/f1c40f/1a6b2f?text=BAM" style="width:90px;border-radius:50%;border:3px solid var(--kuning);" alt="Logo">
+        <div>
+          <h3 style="color:var(--hijau-tua);font-family:'Montserrat',sans-serif;">Jurusan Agribisnis Tanaman Pangan</h3>
+          <p style="color:var(--abu);font-size:.88rem;">Hortikultura (ATP) – SMKS Bakti Agro Mandiri</p>
+          <p style="color:var(--hijau-utama);font-size:.8rem;font-weight:600;">Yayasan Bakti Agro Mandiri</p>
+        </div>
+      </div>
+      <div class="biodata-grid">
+        <div class="biodata-item"><label>Nama Sekolah</label><p>SMKS Bakti Agro Mandiri</p></div>
+        <div class="biodata-item"><label>Yayasan</label><p>Yayasan Bakti Agro Mandiri</p></div>
+        <div class="biodata-item"><label>Program Keahlian</label><p>Agribisnis Tanaman</p></div>
+        <div class="biodata-item"><label>Kompetensi Keahlian</label><p>Agribisnis Tanaman Pangan & Hortikultura (ATP)</p></div>
+        <div class="biodata-item"><label>Fokus Pembelajaran</label><p>Budidaya tanaman, pengelolaan lahan, pasca panen</p></div>
+        <div class="biodata-item"><label>Aplikasi Pendukung</label><p>SimAgri – Sistem Manajemen Kebun Digital</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip"></div>
+
+  <section class="section" id="tentang">
+    <div class="section-title"><h3>ℹ️ Tentang Aplikasi</h3></div>
+    <div class="biodata-card" style="text-align:center;max-width:700px;margin:0 auto;">
+      <p style="font-size:1.05rem;color:var(--gelap);line-height:1.9;">
+        <strong style="color:var(--hijau-tua);">SimAgri</strong> adalah sistem informasi manajemen kebun berbasis web yang dirancang khusus untuk mendukung proses pembelajaran dan pengelolaan kebun sekolah di <strong>SMKS Bakti Agro Mandiri</strong>.
+      </p>
+      <p style="margin-top:1rem;font-size:.9rem;color:var(--abu);">Dengan teknologi PHP + MySQL (phpMyAdmin), sistem ini mengintegrasikan pencatatan tanaman, manajemen panen, kontrol stok, penjadwalan, dan pelaporan dalam satu platform yang mudah digunakan oleh guru (admin) maupun siswa.</p>
+      <div style="margin-top:1.5rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        <button onclick="showPage('admin-login')" class="btn btn-merah">🔐 Login sebagai Admin</button>
+        <button onclick="showPage('siswa-login')" class="btn btn-kuning">🎓 Login sebagai Siswa</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 <strong>Sim Agri</strong> – SMKS Bakti Agro Mandiri | Jurusan ATP</p>
+    <p style="margin-top:.3rem;font-size:.75rem;">Yayasan Bakti Agro Mandiri</p>
+  </footer>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 2: LOGIN ADMIN (admin/login.php)
+     ===================================================== -->
+<section id="page-admin-login" class="page-section">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="logo-wrap">
+        <img src="https://placehold.co/80x80/f1c40f/1a6b2f?text=BAM" alt="Logo">
+        <h2>Login Admin</h2>
+        <p>AgriSmart BAM – SMKS Bakti Agro Mandiri</p>
+      </div>
+      <div class="info-box">💡 Demo: username <strong>admin</strong> / password <strong>admin123</strong></div>
+      <div class="role-tabs">
+        <span class="role-tab active-admin" onclick="showPage('admin-login')" style="cursor:pointer;text-align:center;">👨‍🏫 Admin / Guru</span>
+        <span class="role-tab" onclick="showPage('siswa-login')" style="cursor:pointer;text-align:center;">🎓 Siswa</span>
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" placeholder="Masukkan username" value="admin">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Masukkan password" value="admin123">
+      </div>
+      <button class="btn-login btn-login-admin" onclick="showPage('admin-dashboard')">🔐 Masuk sebagai Admin</button>
+      <p style="text-align:center;margin-top:1rem;font-size:.8rem;color:var(--abu);">
+        <span onclick="showPage('beranda')" style="color:var(--hijau-utama);cursor:pointer;">← Kembali ke Beranda</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 3: DASHBOARD ADMIN (admin/dashboard/index.php)
+     ===================================================== -->
+<section id="page-admin-dashboard" class="page-section">
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="https://placehold.co/42x42/f1c40f/1a6b2f?text=BAM" alt="Logo">
+        <div><div class="s-title">AgriSmart BAM</div><div class="s-sub">Admin Panel</div></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">UTAMA</div>
+        <a class="nav-link active" onclick="showPage('admin-dashboard')"><span>📊</span> Dashboard</a>
+        <div class="nav-section">KEBUN</div>
+        <a class="nav-link" onclick="showPage('admin-tanaman')"><span>🌱</span> Pencatatan Tanaman</a>
+        <a class="nav-link" onclick="showPage('admin-panen')"><span>🚜</span> Manajemen Panen</a>
+        <a class="nav-link" onclick="showPage('admin-jadwal')"><span>📅</span> Jadwal Panen</a>
+        <div class="nav-section">INVENTARIS</div>
+        <a class="nav-link" onclick="showPage('admin-stok')"><span>📦</span> Stok & Inventaris</a>
+        <div class="nav-section">LAPORAN</div>
+        <a class="nav-link" onclick="showPage('admin-laporan')"><span>📈</span> Laporan & Analitik</a>
+        <div class="nav-section">PENGGUNA</div>
+        <a class="nav-link" onclick="showPage('admin-pengguna')"><span>👥</span> Kelola Pengguna</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div style="color:rgba(255,255,255,.6);font-size:.75rem;margin-bottom:.5rem;">Login sebagai: <strong style="color:#fff;">Admin Guru</strong></div>
+        <a onclick="showPage('admin-login')" class="nav-logout">🚪 Keluar</a>
+      </div>
+    </aside>
+    <!-- Main -->
+    <div class="main">
+      <div class="topbar">
+        <h2>📊 Dashboard Admin</h2>
+        <div class="user-info"><span>Admin Guru</span><span class="user-role">ADMIN</span></div>
+      </div>
+      <div class="content">
+        <div class="stat-grid">
+          <div class="stat-card green"><div class="stat-num">12</div><div class="stat-label">🌱 Tanaman Aktif</div></div>
+          <div class="stat-card yellow"><div class="stat-num">5</div><div class="stat-label">📅 Jadwal Panen</div></div>
+          <div class="stat-card teal"><div class="stat-num">38</div><div class="stat-label">🚜 Total Panen</div></div>
+          <div class="stat-card red"><div class="stat-num">2</div><div class="stat-label">⚠️ Stok Minim</div></div>
+          <div class="stat-card green"><div class="stat-num">24</div><div class="stat-label">📦 Item Inventaris</div></div>
+          <div class="stat-card teal"><div class="stat-num">47</div><div class="stat-label">🎓 Siswa Aktif</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;flex-wrap:wrap;">
+          <div class="table-card" style="overflow-x:auto;">
+            <div class="table-card-header">
+              <h4>🌱 Tanaman Aktif Terbaru</h4>
+              <button class="btn btn-sm btn-outline" onclick="showPage('admin-tanaman')">Lihat Semua</button>
+            </div>
+            <table>
+              <thead><tr><th>Tanaman</th><th>Lahan</th><th>Tgl Tanam</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Kangkung</td><td>Lahan A1</td><td>05 Apr 2025</td><td><span class="badge-aktif">Aktif</span></td></tr>
+                <tr><td>Bayam</td><td>Lahan B2</td><td>03 Apr 2025</td><td><span class="badge-aktif">Aktif</span></td></tr>
+                <tr><td>Tomat</td><td>Lahan C1</td><td>01 Apr 2025</td><td><span class="badge-panen">Panen</span></td></tr>
+                <tr><td>Cabai</td><td>Lahan A3</td><td>28 Mar 2025</td><td><span class="badge-aktif">Aktif</span></td></tr>
+                <tr><td>Terong</td><td>Lahan D1</td><td>25 Mar 2025</td><td><span class="badge-selesai">Selesai</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-card" style="overflow-x:auto;">
+            <div class="table-card-header">
+              <h4>📅 Jadwal Panen Mendatang</h4>
+              <button class="btn btn-sm btn-outline" onclick="showPage('admin-jadwal')">Lihat Semua</button>
+            </div>
+            <table>
+              <thead><tr><th>Tanaman</th><th>Lahan</th><th>Rencana Panen</th></tr></thead>
+              <tbody>
+                <tr><td>Kangkung</td><td>Lahan A1</td><td>20 Mei 2025</td></tr>
+                <tr><td>Bayam</td><td>Lahan B2</td><td>22 Mei 2025</td></tr>
+                <tr><td>Tomat</td><td>Lahan C1</td><td>28 Mei 2025</td></tr>
+                <tr><td>Cabai</td><td>Lahan A3</td><td>10 Jun 2025</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem;background:#fff5f5;border:2px solid var(--merah);border-radius:var(--radius);padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem;">
+          <span style="font-size:1.5rem;">⚠️</span>
+          <div>
+            <strong style="color:var(--merah);">Peringatan Stok Minim!</strong>
+            <p style="font-size:.85rem;color:var(--merah-muda);">2 item inventaris berada di bawah stok minimum. <button onclick="showPage('admin-stok')" style="background:none;border:none;color:var(--merah);font-weight:700;text-decoration:underline;cursor:pointer;">Cek Sekarang →</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 4: PENCATATAN TANAMAN ADMIN (admin/tanaman/index.php)
+     ===================================================== -->
+<section id="page-admin-tanaman" class="page-section">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><img src="https://placehold.co/42x42/f1c40f/1a6b2f?text=BAM" alt="Logo"><div><div class="s-title">AgriSmart BAM</div><div class="s-sub">Admin Panel</div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">UTAMA</div><a class="nav-link" onclick="showPage('admin-dashboard')"><span>📊</span> Dashboard</a>
+        <div class="nav-section">KEBUN</div>
+        <a class="nav-link active" onclick="showPage('admin-tanaman')"><span>🌱</span> Pencatatan Tanaman</a>
+        <a class="nav-link" onclick="showPage('admin-panen')"><span>🚜</span> Manajemen Panen</a>
+        <a class="nav-link" onclick="showPage('admin-jadwal')"><span>📅</span> Jadwal Panen</a>
+        <div class="nav-section">INVENTARIS</div><a class="nav-link" onclick="showPage('admin-stok')"><span>📦</span> Stok & Inventaris</a>
+        <div class="nav-section">LAPORAN</div><a class="nav-link" onclick="showPage('admin-laporan')"><span>📈</span> Laporan & Analitik</a>
+        <div class="nav-section">PENGGUNA</div><a class="nav-link" onclick="showPage('admin-pengguna')"><span>👥</span> Kelola Pengguna</a>
+      </nav>
+      <div class="sidebar-footer"><a onclick="showPage('admin-login')" class="nav-logout">🚪 Keluar</a></div>
+    </aside>
+    <div class="main">
+      <div class="topbar"><h2>🌱 Pencatatan Tanaman</h2><div class="user-info"><span>Admin Guru</span><span class="user-role">ADMIN</span></div></div>
+      <div class="content">
+        <div style="background:#e8f5e9;border:1px solid var(--hijau-muda);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;color:var(--hijau-tua);font-weight:600;">✅ Data berhasil disimpan.</div>
+        <div class="form-card" style="margin-bottom:1.5rem;">
+          <h4 style="color:var(--hijau-tua);margin-bottom:1rem;">➕ Tambah Pencatatan Tanam</h4>
+          <div class="form-row">
+            <div class="form-group-d"><label>Lahan</label><select><option>Lahan A1</option><option>Lahan B2</option><option>Lahan C1</option></select></div>
+            <div class="form-group-d"><label>Jenis Tanaman</label><select><option>Bayam</option><option>Cabai</option><option>Kangkung</option><option>Tomat</option></select></div>
+            <div class="form-group-d"><label>Tanggal Tanam</label><input type="date" value="2025-05-05"></div>
+            <div class="form-group-d"><label>Jumlah Bibit</label><input type="number" placeholder="cth: 100" value="50"></div>
+            <div class="form-group-d"><label>Satuan</label><select><option>pohon</option><option>batang</option><option>biji</option><option>stek</option></select></div>
+            <div class="form-group-d"><label>Catatan</label><input type="text" placeholder="Opsional"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-hijau">💾 Simpan</button></div>
+        </div>
+        <div class="table-card" style="overflow-x:auto;">
+          <div class="table-card-header"><h4>📋 Data Pencatatan Tanaman</h4></div>
+          <table>
+            <thead><tr><th>#</th><th>Tanaman</th><th>Lahan</th><th>Tgl Tanam</th><th>Jml Bibit</th><th>Status</th><th>Dicatat oleh</th><th>Aksi</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Kangkung</td><td>Lahan A1</td><td>05 Apr 2025</td><td>100 pohon</td><td><span class="badge-aktif">Aktif</span></td><td>Admin Guru</td><td><button class="btn btn-sm btn-kuning">✔</button> <button class="btn btn-sm btn-merah">🗑</button></td></tr>
+              <tr><td>2</td><td>Bayam</td><td>Lahan B2</td><td>03 Apr 2025</td><td>80 batang</td><td><span class="badge-aktif">Aktif</span></td><td>Admin Guru</td><td><button class="btn btn-sm btn-kuning">✔</button> <button class="btn btn-sm btn-merah">🗑</button></td></tr>
+              <tr><td>3</td><td>Tomat</td><td>Lahan C1</td><td>01 Apr 2025</td><td>60 pohon</td><td><span class="badge-panen">Panen</span></td><td>Admin Guru</td><td><button class="btn btn-sm btn-kuning">✔</button> <button class="btn btn-sm btn-merah">🗑</button></td></tr>
+              <tr><td>4</td><td>Terong</td><td>Lahan D1</td><td>25 Mar 2025</td><td>40 pohon</td><td><span class="badge-selesai">Selesai</span></td><td>Admin Guru</td><td><button class="btn btn-sm btn-kuning">✔</button> <button class="btn btn-sm btn-merah">🗑</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 5: MANAJEMEN PANEN ADMIN (admin/panen/index.php)
+     ===================================================== -->
+<section id="page-admin-panen" class="page-section">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><img src="https://placehold.co/42x42/f1c40f/1a6b2f?text=BAM" alt="Logo"><div><div class="s-title">AgriSmart BAM</div><div class="s-sub">Admin Panel</div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">UTAMA</div><a class="nav-link" onclick="showPage('admin-dashboard')"><span>📊</span> Dashboard</a>
+        <div class="nav-section">KEBUN</div>
+        <a class="nav-link" onclick="showPage('admin-tanaman')"><span>🌱</span> Pencatatan Tanaman</a>
+        <a class="nav-link active" onclick="showPage('admin-panen')"><span>🚜</span> Manajemen Panen</a>
+        <a class="nav-link" onclick="showPage('admin-jadwal')"><span>📅</span> Jadwal Panen</a>
+        <div class="nav-section">INVENTARIS</div><a class="nav-link" onclick="showPage('admin-stok')"><span>📦</span> Stok & Inventaris</a>
+        <div class="nav-section">LAPORAN</div><a class="nav-link" onclick="showPage('admin-laporan')"><span>📈</span> Laporan & Analitik</a>
+        <div class="nav-section">PENGGUNA</div><a class="nav-link" onclick="showPage('admin-pengguna')"><span>👥</span> Kelola Pengguna</a>
+      </nav>
+      <div class="sidebar-footer"><a onclick="showPage('admin-login')" class="nav-logout">🚪 Keluar</a></div>
+    </aside>
+    <div class="main">
+      <div class="topbar"><h2>🚜 Manajemen Panen</h2><div class="user-info"><span>Admin Guru</span><span class="user-role">ADMIN</span></div></div>
+      <div class="content">
+        <div class="form-card" style="margin-bottom:1.5rem;">
+          <h4 style="color:var(--hijau-tua);margin-bottom:1rem;">🌾 Catat Realisasi Panen</h4>
+          <div class="form-row">
+            <div class="form-group-d"><label>Pilih Jadwal Panen</label><select><option>-- Pilih --</option><option>Tomat – Lahan C1 (28 Apr 2025)</option><option>Kangkung – Lahan A1 (30 Apr 2025)</option></select></div>
+            <div class="form-group-d"><label>Tanggal Panen Aktual</label><input type="date" value="2025-05-05"></div>
+            <div class="form-group-d"><label>Hasil Panen (kg)</label><input type="number" placeholder="cth: 50" value="45"></div>
+            <div class="form-group-d"><label>Kualitas</label><select><option>A – Terbaik</option><option>B – Sedang</option><option>C – Kurang</option></select></div>
+            <div class="form-group-d"><label>Harga / kg (Rp)</label><input type="number" value="5000"></div>
+            <div class="form-group-d"><label>Catatan</label><input type="text" placeholder="Opsional"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-hijau">💾 Catat Hasil Panen</button></div>
+        </div>
+        <div class="table-card" style="overflow-x:auto;">
+          <div class="table-card-header"><h4>📋 Riwayat Panen</h4></div>
+          <table>
+            <thead><tr><th>#</th><th>Tanaman</th><th>Lahan</th><th>Tgl Panen</th><th>Hasil (kg)</th><th>Kualitas</th><th>Pendapatan</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Kangkung</td><td>Lahan A1</td><td>03 Mei 2025</td><td>45.0</td><td><span class="badge-aktif">A</span></td><td>Rp 225.000</td></tr>
+              <tr><td>2</td><td>Bayam</td><td>Lahan B2</td><td>28 Apr 2025</td><td>30.5</td><td><span class="badge-aktif">B</span></td><td>Rp 122.000</td></tr>
+              <tr><td>3</td><td>Tomat</td><td>Lahan C1</td><td>20 Apr 2025</td><td>60.0</td><td><span class="badge-aktif">A</span></td><td>Rp 420.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 6: JADWAL PANEN ADMIN (admin/jadwal/index.php)
+     ===================================================== -->
+<section id="page-admin-jadwal" class="page-section">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><img src="https://placehold.co/42x42/f1c40f/1a6b2f?text=BAM" alt="Logo"><div><div class="s-title">AgriSmart BAM</div><div class="s-sub">Admin Panel</div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">UTAMA</div><a class="nav-link" onclick="showPage('admin-dashboard')"><span>📊</span> Dashboard</a>
+        <div class="nav-section">KEBUN</div>
+        <a class="nav-link" onclick="showPage('admin-tanaman')"><span>🌱</span> Pencatatan Tanaman</a>
+        <a class="nav-link" onclick="showPage('admin-panen')"><span>🚜</span> Manajemen Panen</a>
+        <a class="nav-link active" onclick="showPage('admin-jadwal')"><span>📅</span> Jadwal Panen</a>
+        <div class="nav-section">INVENTARIS</div><a class="nav-link" onclick="showPage('admin-stok')"><span>📦</span> Stok & Inventaris</a>
+        <div class="nav-section">LAPORAN</div><a class="nav-link" onclick="showPage('admin-laporan')"><span>📈</span> Laporan & Analitik</a>
+        <div class="nav-section">PENGGUNA</div><a class="nav-link" onclick="showPage('admin-pengguna')"><span>👥</span> Kelola Pengguna</a>
+      </nav>
+      <div class="sidebar-footer"><a onclick="showPage('admin-login')" class="nav-logout">🚪 Keluar</a></div>
+    </aside>
+    <div class="main">
+      <div class="topbar"><h2>Jadwal Panen</h2><div class="user-info"><span>Admin Guru</span><span class="user-role">ADMIN</span></div></div>
+      <div class="content">
+        <div class="form-card" style="margin-bottom:1.5rem;">
+          <h4 style="color:var(--hijau-tua);margin-bottom:1rem;">Tambah Jadwal Panen Manual</h4>
+          <div class="form-row">
+            <div class="form-group-d"><label>Tanaman (Aktif)</label><select><option>-- Pilih --</option><option>Kangkung - Lahan A1</option><option>Bayam - Lahan B2</option></select></div>
+            <div class="form-group-d"><label>Tanggal Rencana Panen</label><input type="date" value="2025-06-01"></div>
+            <div class="form-group-d"><label>Perkiraan Hasil (kg)</label><input type="number" value="50"></div>
+            <div class="form-group-d"><label>Catatan</label><input type="text" placeholder="Opsional"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-hijau">Simpan Jadwal</button></div>
+        </div>
+        <div class="table-card" style="overflow-x:auto;">
+          <div class="table-card-header"><h4>Semua Jadwal Panen</h4></div>
+          <table>
+            <thead><tr><th>Tanaman</th><th>Lahan</th><th>Rencana Panen</th><th>Sisa Hari</th><th>Perkiraan (kg)</th><th>Status</th><th>Ubah Status</th></tr></thead>
+            <tbody>
+              <tr><td>Kangkung</td><td>Lahan A1</td><td>20 Mei 2025</td><td><span style="color:var(--hijau-utama);">15 hari lagi</span></td><td>50.0</td><td><span class="badge-aktif">Terjadwal</span></td><td><select style="font-size:.75rem;padding:.2rem .4rem;border:1px solid #ccc;border-radius:4px;"><option>Terjadwal</option><option>Selesai</option><option>Ditunda</option></select> <button class="btn btn-sm btn-kuning">Simpan</button></td></tr>
+              <tr><td>Bayam</td><td>Lahan B2</td><td>22 Mei 2025</td><td><span style="color:var(--hijau-utama);">17 hari lagi</span></td><td>30.0</td><td><span class="badge-aktif">Terjadwal</span></td><td><select style="font-size:.75rem;padding:.2rem .4rem;border:1px solid #ccc;border-radius:4px;"><option>Terjadwal</option><option>Selesai</option></select> <button class="btn btn-sm btn-kuning">Simpan</button></td></tr>
+              <tr><td>Terong</td><td>Lahan D1</td><td>15 Apr 2025</td><td>-</td><td>25.0</td><td><span class="badge-selesai">Selesai</span></td><td>-</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 7: STOK & INVENTARIS (admin/stok/index.php)
+     ===================================================== -->
+<section id="page-admin-stok" class="page-section">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><img src="https://placehold.co/42x42/f1c40f/1a6b2f?text=BAM" alt="Logo"><div><div class="s-title">AgriSmart BAM</div><div class="s-sub">Admin Panel</div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">UTAMA</div><a class="nav-link" onclick="showPage('admin-dashboard')"><span>📊</span> Dashboard</a>
+        <div class="nav-section">KEBUN</div>
+        <a class="nav-link" onclick="showPage('admin-tanaman')"><span>🌱</span> Pencatatan Tanaman</a>
+        <a class="nav-link" onclick="showPage('admin-panen')"><span>🚜</span> Manajemen Panen</a>
+        <a class="nav-link" onclick="showPage('admin-jadwal')"><span>📅</span> Jadwal Panen</a>
+        <div class="nav-section">INVENTARIS</div><a class="nav-link active" onclick="showPage('admin-stok')"><span>📦</span> Stok & Inventaris</a>
+        <div class="nav-section">LAPORAN</div><a class="nav-link" onclick="showPage('admin-laporan')"><span>📈</span> Laporan & Analitik</a>
+        <div class="nav-section">PENGGUNA</div><a class="nav-link" onclick="showPage('admin-pengguna')"><span>👥</span> Kelola Pengguna</a>
+      </nav>
+      <div class="sidebar-footer"><a onclick="showPage('admin-login')" class="nav-logout">🚪 Keluar</a></div>
+    </aside>
+    <div class="main">
+      <div class="topbar"><h2>📦 Stok & Inventaris</h2><div class="user-info"><span>Admin Guru</span><span class="user-role">ADMIN</span></div></div>
+      <div class="content">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.5rem;">
+          <div class="form-card">
+            <h4 style="color:var(--hijau-tua);margin-bottom:1rem;">➕ Tambah Barang</h4>
+            <div class="form-group-d"><label>Kategori</label><select><option>Pupuk</option><option>Pestisida</option><option>Benih</option><option>Alat</option></select></div>
+            <div class="form-group-d"><label>Kode Barang</label><input type="text" placeholder="cth: PUK-001"></div>
+            <div class="form-group-d"><label>Nama Barang</label><input type="text" placeholder="Nama barang"></div>
+            <div class="form-group-d"><label>Satuan</label><input type="text" placeholder="kg / liter / unit"></div>
+            <div class="form-group-d"><label>Stok Awal</label><input type="number" value="0"></div>
+            <div class="form-group-d"><label>Stok Minimum</label><input type="number" value="5"></div>
+            <div class="form-group-d"><label>Harga Satuan (Rp)</label><input type="number" value="0"></div>
+            <div class="form-group-d"><label>Lokasi Simpan</label><input type="text" placeholder="cth: Gudang A"></div>
+            <div class="form-actions"><button class="btn btn-hijau">💾 Simpan</button></div>
+          </div>
+          <div class="form-card">
+            <h4 style="color:var(--hijau-tua);margin-bottom:1rem;">🔄 Transaksi Stok</h4>
+            <div class="form-group-d"><label>Pilih Barang</label><select><option>-- Pilih --</option><option>Pupuk Urea (Stok: 15.0 kg)</option><option>Pestisida ABC (Stok: 3.5 liter)</option></select></div>
+            <div class="form-group-d"><label>Jenis</label><select><option>📥 Stok Masuk</option><option>📤 Stok Keluar / Penggunaan</option></select></div>
+            <div class="form-group-d"><label>Jumlah</label><input type="number" value="5"></div>
+            <div class="form-group-d"><label>Keterangan</label><input type="text" placeholder="Opsional"></div>
+            <div class="form-actions"><button class="btn btn-kuning">📝 Catat Transaksi</button></div>
+          </div>
+        </div>
+        <div class="table-card" style="overflow-x:auto;">
+          <div class="table-card-header"><h4>📋 Daftar Inventaris</h4></div>
+          <table>
+            <thead><tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Satuan</th><th>Stok Saat Ini</th><th>Min</th><th>Lokasi</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><code>PUK-001</code></td><td>Pupuk Urea</td><td>Pupuk</td><td>kg</td><td><strong>15.0</strong></td><td>5.0</td><td>Gudang A</td><td><span class="badge-aktif">✅ Aman</span></td></tr>
+              <tr style="background:#fff5f5;"><td><code>PST-002</code></td><td>Pestisida ABC</td><td>Pestisida</td><td>liter</td><td><strong>3.5</strong></td><td>5.0</td><td>Gudang B</td><td><span class="badge-gagal">⚠ Minim</span></td></tr>
+              <tr><td><code>BNH-003</code></td><td>Benih Kangkung</td><td>Benih</td><td>kg</td><td><strong>8.0</strong></td><td>2.0</td><td>Rak A3</td><td><span class="badge-aktif">✅ Aman</span></td></tr>
+              <tr style="background:#fff5f5;"><td><code>ALT-004</code></td><td>Cangkul Kecil</td><td>Alat</td><td>unit</td><td><strong>2.0</strong></td><td>3.0</td><td>Gudang Alat</td><td><span class="badge-gagal">⚠ Minim</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 8: LAPORAN & ANALITIK (admin/laporan/index.php)
+     ===================================================== -->
+<section id="page-admin-laporan" class="page-section">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><img src="https://placehold.co/42x42/f1c40f/1a6b2f?text=BAM" alt="Logo"><div><div class="s-title">AgriSmart BAM</div><div class="s-sub">Admin Panel</div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">UTAMA</div><a class="nav-link" onclick="showPage('admin-dashboard')"><span>📊</span> Dashboard</a>
+        <div class="nav-section">KEBUN</div>
+        <a class="nav-link" onclick="showPage('admin-tanaman')"><span>🌱</span> Pencatatan Tanaman</a>
+        <a class="nav-link" onclick="showPage('admin-panen')"><span>🚜</span> Manajemen Panen</a>
+        <a class="nav-link" onclick="showPage('admin-jadwal')"><span>📅</span> Jadwal Panen</a>
+        <div class="nav-section">INVENTARIS</div><a class="nav-link" onclick="showPage('admin-stok')"><span>📦</span> Stok & Inventaris</a>
+        <div class="nav-section">LAPORAN</div><a class="nav-link active" onclick="showPage('admin-laporan')"><span>📈</span> Laporan & Analitik</a>
+        <div class="nav-section">PENGGUNA</div><a class="nav-link" onclick="showPage('admin-pengguna')"><span>👥</span> Kelola Pengguna</a>
+      </nav>
+      <div class="sidebar-footer"><a onclick="showPage('admin-login')" class="nav-logout">🚪 Keluar</a></div>
+    </aside>
+    <div class="main">
+      <div class="topbar">
+        <h2>📈 Laporan & Analitik</h2>
+        <div class="user-info">
+          <label style="font-size:.8rem;color:var(--abu);">Tahun:</label>
+          <select style="border:1px solid #ccc;border-radius:6px;padding:.3rem .6rem;font-size:.85rem;"><option>2025</option><option>2024</option><option>2023</option></select>
+          <span class="user-role">ADMIN</span>
+        </div>
+      </div>
+      <div class="content">
+        <div class="stat-grid">
+          <div class="stat-card green"><div class="stat-num">12</div><div class="stat-label">🌱 Tanaman Aktif</div></div>
+          <div class="stat-card teal"><div class="stat-num">320.5 kg</div><div class="stat-label">🚜 Total Panen 2025</div></div>
+          <div class="stat-card yellow"><div class="stat-num">Rp 1.850.000</div><div class="stat-label">💰 Estimasi Pendapatan 2025</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.25rem;margin-top:1.25rem;">
+          <div class="form-card">
+            <h4 style="color:var(--hijau-tua);margin-bottom:1rem;">📊 Hasil Panen per Bulan (2025)</h4>
+            <canvas id="chartPanen" height="120"></canvas>
+          </div>
+          <div class="form-card">
+            <h4 style="color:var(--hijau-tua);margin-bottom:1rem;">🏆 Top 5 Tanaman</h4>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--hijau-bg);"><span style="font-size:.85rem;font-weight:600;color:var(--gelap);">1. Kangkung</span><span style="font-size:.82rem;color:var(--hijau-utama);font-weight:700;">120.5 kg</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--hijau-bg);"><span style="font-size:.85rem;font-weight:600;color:var(--gelap);">2. Tomat</span><span style="font-size:.82rem;color:var(--hijau-utama);font-weight:700;">85.0 kg</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--hijau-bg);"><span style="font-size:.85rem;font-weight:600;color:var(--gelap);">3. Bayam</span><span style="font-size:.82rem;color:var(--hijau-utama);font-weight:700;">60.0 kg</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--hijau-bg);"><span style="font-size:.85rem;font-weight:600;color:var(--gelap);">4. Cabai</span><span style="font-size:.82rem;color:var(--hijau-utama);font-weight:700;">35.0 kg</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.5rem 0;"><span style="font-size:.85rem;font-weight:600;color:var(--gelap);">5. Terong</span><span style="font-size:.82rem;color:var(--hijau-utama);font-weight:700;">20.0 kg</span></div>
+          </div>
+        </div>
+        <div class="table-card" style="margin-top:1.25rem;overflow-x:auto;">
+          <div class="table-card-header">
+            <h4>📋 Rekap Panen per Bulan – 2025</h4>
+            <button class="btn btn-sm btn-hijau" onclick="showPage('admin-export')">📤 Export</button>
+          </div>
+          <table>
+            <thead><tr><th>Bulan</th><th>Jumlah Panen</th><th>Total (kg)</th><th>Estimasi Pendapatan</th></tr></thead>
+            <tbody>
+              <tr><td>Jan 2025</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>Feb 2025</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>Mar 2025</td><td>2</td><td>45.5</td><td>Rp 312.500</td></tr>
+              <tr><td>Apr 2025</td><td>5</td><td>130.0</td><td>Rp 780.000</td></tr>
+              <tr><td>Mei 2025</td><td>3</td><td>145.0</td><td>Rp 757.500</td></tr>
+              <tr><td>Jun 2025</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>Jul 2025</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>Agu 2025</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>Sep 2025</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>Okt 2025</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>Nov 2025</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>Des 2025</td><td>-</td><td>-</td><td>-</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 9: EXPORT LAPORAN (admin/laporan/export.php)
+     ===================================================== -->
+<section id="page-admin-export" class="page-section">
+  <div style="background:#1a6b2f;padding:8px;display:flex;align-items:center;gap:10px;" class="no-print">
+    <button style="background:#f1c40f;color:#1a6b2f;border:none;padding:8px 20px;cursor:pointer;border-radius:6px;font-size:13px;font-weight:700;" onclick="window.print()">🖨️ Cetak / Print PDF</button>
+    <button onclick="showPage('admin-laporan')" style="background:none;border:none;color:#f1c40f;font-size:13px;cursor:pointer;">← Kembali</button>
+  </div>
+  <div class="laporan-print">
+    <div class="kop">
+      <img src="https://placehold.co/70x70/f1c40f/1a6b2f?text=BAM" style="width:70px;border-radius:50%;margin:0 auto 8px;" alt="Logo">
+      <h1>SMKS BAKTI AGRO MANDIRI</h1>
+      <p>Yayasan Bakti Agro Mandiri | Jurusan Agribisnis Tanaman Pangan (ATP)</p>
+    </div>
+    <div class="judul">LAPORAN HASIL PANEN KEBUN</div>
+    <div class="sub-judul">Periode Tahun 2025 | Dicetak: 05 Mei 2025, 10:30</div>
+    <div class="section-title-print">📊 RINGKASAN TAHUNAN</div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+      <tr><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;width:40%">Keterangan</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Nilai</th></tr>
+      <tr><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Total Hasil Panen</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;"><strong>320.5 kg</strong></td></tr>
+      <tr><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Total Estimasi Pendapatan</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;"><strong>Rp 1.850.000</strong></td></tr>
+      <tr><td style="padding:5px 8px;font-size:11px;">Jumlah Kegiatan Panen</td><td style="padding:5px 8px;font-size:11px;"><strong>10 kali</strong></td></tr>
+    </table>
+    <div class="section-title-print">📅 REKAP PER BULAN</div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+      <thead><tr><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Bulan</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Jml Panen</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Total (kg)</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Pendapatan (Rp)</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Jenis Tanaman</th></tr></thead>
+      <tbody>
+        <tr style="color:#bbb"><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Januari</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">-</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">-</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">-</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">-</td></tr>
+        <tr><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Maret</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">2</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">45.5</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">312.500</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Bayam, Kangkung</td></tr>
+        <tr style="background:#f0f9f2;"><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">April</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">5</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">130.0</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">780.000</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Bayam, Kangkung, Tomat</td></tr>
+        <tr><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Mei</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">3</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">145.0</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">757.500</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Cabai, Kangkung</td></tr>
+        <tr class="total-row" style="background:#e8f5e9;font-weight:bold;"><td style="padding:5px 8px;font-size:11px;">TOTAL</td><td style="padding:5px 8px;font-size:11px;">10</td><td style="padding:5px 8px;font-size:11px;">320.5 kg</td><td style="padding:5px 8px;font-size:11px;">Rp 1.850.000</td><td style="padding:5px 8px;font-size:11px;">–</td></tr>
+      </tbody>
+    </table>
+    <div class="section-title-print">📋 DETAIL SELURUH PANEN</div>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead><tr><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">#</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Tanggal</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Tanaman</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Lahan</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Hasil (kg)</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Kualitas</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Pendapatan</th><th style="background:#1a6b2f;color:white;padding:6px 8px;text-align:left;font-size:11px;">Dicatat oleh</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">1</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">03 Mei 2025</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Kangkung</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Lahan A1</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">45.0</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">A</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Rp 225.000</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Admin Guru</td></tr>
+        <tr style="background:#f0f9f2;"><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">2</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">28 Apr 2025</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Bayam</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Lahan B2</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">30.5</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">B</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Rp 122.000</td><td style="padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px;">Admin Guru</td></tr>
+      </tbody>
+    </table>
+    <div class="footer-print">AgriSmart BAM – SMKS Bakti Agro Mandiri &nbsp;|&nbsp; Dicetak: 05 Mei 2025 10:30</div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 10: KELOLA PENGGUNA (admin/pengguna/index.php)
+     ===================================================== -->
+<section id="page-admin-pengguna" class="page-section">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><img src="https://placehold.co/42x42/f1c40f/1a6b2f?text=BAM" alt="Logo"><div><div class="s-title">AgriSmart BAM</div><div class="s-sub">Admin Panel</div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">UTAMA</div><a class="nav-link" onclick="showPage('admin-dashboard')"><span>📊</span> Dashboard</a>
+        <div class="nav-section">KEBUN</div>
+        <a class="nav-link" onclick="showPage('admin-tanaman')"><span>🌱</span> Pencatatan Tanaman</a>
+        <a class="nav-link" onclick="showPage('admin-panen')"><span>🚜</span> Manajemen Panen</a>
+        <a class="nav-link" onclick="showPage('admin-jadwal')"><span>📅</span> Jadwal Panen</a>
+        <div class="nav-section">INVENTARIS</div><a class="nav-link" onclick="showPage('admin-stok')"><span>📦</span> Stok & Inventaris</a>
+        <div class="nav-section">LAPORAN</div><a class="nav-link" onclick="showPage('admin-laporan')"><span>📈</span> Laporan & Analitik</a>
+        <div class="nav-section">PENGGUNA</div><a class="nav-link active" onclick="showPage('admin-pengguna')"><span>👥</span> Kelola Pengguna</a>
+      </nav>
+      <div class="sidebar-footer"><a onclick="showPage('admin-login')" class="nav-logout">🚪 Keluar</a></div>
+    </aside>
+    <div class="main">
+      <div class="topbar"><h2>👥 Kelola Pengguna</h2><div class="user-info"><span>Admin Guru</span><span class="user-role">ADMIN</span></div></div>
+      <div class="content">
+        <div class="form-card" style="margin-bottom:1.5rem;">
+          <h4 style="color:var(--hijau-tua);margin-bottom:1rem;">➕ Tambah Pengguna</h4>
+          <div class="form-row">
+            <div class="form-group-d"><label>Nama Lengkap</label><input type="text" placeholder="Nama lengkap"></div>
+            <div class="form-group-d"><label>Username</label><input type="text" placeholder="Username unik"></div>
+            <div class="form-group-d"><label>Password</label><input type="password" placeholder="Min 6 karakter"></div>
+            <div class="form-group-d"><label>Role</label><select><option>🎓 Siswa</option><option>👨‍🏫 Admin / Guru</option></select></div>
+            <div class="form-group-d"><label>Kelas (Siswa)</label><input type="text" placeholder="cth: XI ATP 1"></div>
+            <div class="form-group-d"><label>NIS (Siswa)</label><input type="text" placeholder="Nomor Induk Siswa"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-hijau">💾 Simpan</button></div>
+        </div>
+        <div class="table-card" style="overflow-x:auto;">
+          <div class="table-card-header"><h4>📋 Daftar Pengguna</h4></div>
+          <table>
+            <thead><tr><th>#</th><th>Nama</th><th>Username</th><th>Role</th><th>Kelas</th><th>NIS</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Admin Guru</td><td><code>admin</code></td><td>👨‍🏫 Admin</td><td>-</td><td>-</td><td><span class="badge-aktif">Aktif</span></td><td><span style="font-size:.75rem;color:var(--abu);">(Anda)</span></td></tr>
+              <tr><td>2</td><td>Budi Santoso</td><td><code>budi.s</code></td><td>🎓 Siswa</td><td>XI ATP 1</td><td>2024001</td><td><span class="badge-aktif">Aktif</span></td><td><button class="btn btn-sm btn-kuning">Nonaktifkan</button> <button class="btn btn-sm btn-merah">🗑</button></td></tr>
+              <tr><td>3</td><td>Sari Dewi</td><td><code>sari.d</code></td><td>🎓 Siswa</td><td>XI ATP 2</td><td>2024002</td><td><span class="badge-aktif">Aktif</span></td><td><button class="btn btn-sm btn-kuning">Nonaktifkan</button> <button class="btn btn-sm btn-merah">🗑</button></td></tr>
+              <tr><td>4</td><td>Ahmad Fauzi</td><td><code>ahmad.f</code></td><td>🎓 Siswa</td><td>X ATP 1</td><td>2025010</td><td><span class="badge-gagal">Nonaktif</span></td><td><button class="btn btn-sm btn-kuning">Aktifkan</button> <button class="btn btn-sm btn-merah">🗑</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 11: LOGIN SISWA (siswa/login.php)
+     ===================================================== -->
+<section id="page-siswa-login" class="page-section">
+  <div class="login-page siswa-login">
+    <div class="login-card">
+      <div class="logo-wrap">
+        <img src="https://placehold.co/80x80/f1c40f/1a6b2f?text=BAM" alt="Logo">
+        <h2>Login Siswa</h2>
+        <p>AgriSmart BAM – Jurusan ATP</p>
+      </div>
+      <div class="role-tabs">
+        <span class="role-tab" onclick="showPage('admin-login')" style="cursor:pointer;text-align:center;">👨‍🏫 Admin / Guru</span>
+        <span class="role-tab active-siswa" onclick="showPage('siswa-login')" style="cursor:pointer;text-align:center;">🎓 Siswa</span>
+      </div>
+      <div class="form-group"><label>Username</label><input type="text" placeholder="Username siswa" value="budi.s"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="Password" value="siswa123"></div>
+      <button class="btn-login btn-login-siswa" onclick="showPage('siswa-dashboard')">🎓 Masuk sebagai Siswa</button>
+      <p style="text-align:center;margin-top:1rem;font-size:.8rem;"><span onclick="showPage('beranda')" style="color:var(--hijau-utama);cursor:pointer;">← Kembali ke Beranda</span></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 12: DASHBOARD SISWA (siswa/dashboard/index.php)
+     ===================================================== -->
+<section id="page-siswa-dashboard" class="page-section">
+  <div style="max-width:480px;margin:0 auto;background:var(--hijau-bg);min-height:calc(100vh - 46px);">
+    <div class="siswa-topbar">
+      <div class="logo-sm"><img src="https://placehold.co/32x32/f1c40f/1a6b2f?text=B" alt="Logo"><span>AgriSmart BAM</span></div>
+      <span class="user-role">SISWA</span>
+    </div>
+    <div class="siswa-header">
+      <h2>Selamat datang, Budi Santoso! 👋</h2>
+      <p>Jurusan ATP – XI ATP 1</p>
+    </div>
+    <div class="content">
+      <div class="stat-grid" style="margin-bottom:1rem;">
+        <div class="stat-card green"><div class="stat-num">3</div><div class="stat-label">🌱 Tanaman Saya</div></div>
+        <div class="stat-card yellow"><div class="stat-num">2</div><div class="stat-label">📅 Jadwal Panen</div></div>
+        <div class="stat-card teal"><div class="stat-num">1</div><div class="stat-label">📝 Aktivitas Hari Ini</div></div>
+      </div>
+      <h4 style="color:var(--hijau-tua);font-size:.85rem;font-weight:700;margin-bottom:.6rem;">⚡ Aksi Cepat</h4>
+      <div class="quick-action">
+        <a onclick="showPage('siswa-tanaman')" class="qa-btn"><span class="qa-icon">🌱</span><span>Catat Tanaman</span></a>
+        <a onclick="showPage('siswa-panen')" class="qa-btn"><span class="qa-icon">🚜</span><span>Input Panen</span></a>
+        <a onclick="showPage('siswa-jadwal')" class="qa-btn"><span class="qa-icon">📅</span><span>Jadwal Panen</span></a>
+        <a onclick="showPage('siswa-aktivitas')" class="qa-btn"><span class="qa-icon">📝</span><span>Catat Aktivitas</span></a>
+      </div>
+      <h4 style="color:var(--hijau-tua);font-size:.85rem;font-weight:700;margin:.75rem 0 .5rem;">📅 Jadwal Panen Mendatang</h4>
+      <div class="jadwal-item">
+        <div><div style="font-weight:700;font-size:.88rem;color:var(--gelap);">Kangkung</div><div style="font-size:.75rem;color:var(--abu);">Lahan A1 &bull; 20 Mei 2025</div></div>
+        <div><span style="font-size:.78rem;color:var(--hijau-utama);font-weight:600;">15 hari lagi</span></div>
+      </div>
+      <div class="jadwal-item">
+        <div><div style="font-weight:700;font-size:.88rem;color:var(--gelap);">Bayam</div><div style="font-size:.75rem;color:var(--abu);">Lahan B2 &bull; 22 Mei 2025</div></div>
+        <div><span style="font-size:.78rem;color:var(--hijau-utama);font-weight:600;">17 hari lagi</span></div>
+      </div>
+      <h4 style="color:var(--hijau-tua);font-size:.85rem;font-weight:700;margin:.75rem 0 .5rem;">📋 Aktivitas Terbaru</h4>
+      <div class="aktivitas-item"><span style="font-size:1.3rem;">🌿</span><div style="flex:1;"><div style="font-weight:600;font-size:.85rem;">Penyiraman</div><div style="font-size:.73rem;color:var(--abu);">Lahan A1 &bull; 05 Mei 2025</div></div></div>
+      <div class="aktivitas-item"><span style="font-size:1.3rem;">🌿</span><div style="flex:1;"><div style="font-weight:600;font-size:.85rem;">Pemupukan</div><div style="font-size:.73rem;color:var(--abu);">Lahan B2 &bull; 04 Mei 2025</div></div></div>
+    </div>
+    <nav class="mobile-nav">
+      <span class="mobile-nav-item active" onclick="showPage('siswa-dashboard')"><span>🏠</span>Beranda</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-tanaman')"><span>🌱</span>Tanaman</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-panen')"><span>🚜</span>Panen</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-jadwal')"><span>📅</span>Jadwal</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-login')"><span>🚪</span>Keluar</span>
+    </nav>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 13: PENCATATAN TANAMAN SISWA (siswa/tanaman/index.php)
+     ===================================================== -->
+<section id="page-siswa-tanaman" class="page-section">
+  <div style="max-width:480px;margin:0 auto;background:var(--hijau-bg);min-height:calc(100vh - 46px);">
+    <div class="page-header"><span onclick="showPage('siswa-dashboard')">←</span><h2>🌱 Pencatatan Tanaman</h2></div>
+    <div class="content">
+      <div style="background:#e8f5e9;border:1px solid var(--hijau-muda);border-radius:8px;padding:.7rem;margin-bottom:1rem;color:var(--hijau-tua);font-size:.85rem;font-weight:600;">✅ Tanaman berhasil dicatat! Jadwal panen otomatis dibuat.</div>
+      <button class="accordion-btn" onclick="toggleAccordion('formTanaman','arrowTanaman')">➕ Catat Tanaman Baru <span id="arrowTanaman">▼</span></button>
+      <div class="accordion-body" id="formTanaman">
+        <div class="form-card" style="margin-bottom:1rem;">
+          <div class="form-group-d"><label>Lahan</label><select><option>-- Pilih --</option><option>Lahan A1</option><option>Lahan B2</option></select></div>
+          <div class="form-group-d"><label>Jenis Tanaman</label><select><option>-- Pilih --</option><option>Kangkung</option><option>Bayam</option><option>Tomat</option></select></div>
+          <div class="form-group-d"><label>Tanggal Tanam</label><input type="date" value="2025-05-05"></div>
+          <div class="form-group-d"><label>Jumlah Bibit</label><input type="number" placeholder="cth: 50"></div>
+          <div class="form-group-d"><label>Satuan</label><select><option>pohon</option><option>batang</option><option>biji</option><option>stek</option></select></div>
+          <div class="form-group-d"><label>Catatan</label><input type="text" placeholder="Opsional"></div>
+          <div class="form-actions"><button class="btn btn-hijau" style="width:100%;">💾 Simpan</button></div>
+        </div>
+      </div>
+      <h4 style="color:var(--hijau-tua);font-size:.85rem;font-weight:700;margin-bottom:.6rem;">📋 Tanaman Saya (3)</h4>
+      <div class="tanaman-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><h4>Kangkung</h4><div class="meta">📍 Lahan A1 &bull; 🗓 05 Apr 2025 &bull; 100 pohon</div></div><span class="badge-aktif">Aktif</span></div></div>
+      <div class="tanaman-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><h4>Bayam</h4><div class="meta">📍 Lahan B2 &bull; 🗓 03 Apr 2025 &bull; 80 batang</div></div><span class="badge-aktif">Aktif</span></div></div>
+      <div class="tanaman-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><h4>Tomat</h4><div class="meta">📍 Lahan C1 &bull; 🗓 01 Mar 2025 &bull; 40 pohon</div></div><span class="badge-selesai">Selesai</span></div></div>
+    </div>
+    <nav class="mobile-nav">
+      <span class="mobile-nav-item" onclick="showPage('siswa-dashboard')"><span>🏠</span>Beranda</span>
+      <span class="mobile-nav-item active" onclick="showPage('siswa-tanaman')"><span>🌱</span>Tanaman</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-panen')"><span>🚜</span>Panen</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-jadwal')"><span>📅</span>Jadwal</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-login')"><span>🚪</span>Keluar</span>
+    </nav>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 14: PANEN SISWA (siswa/panen/index.php)
+     ===================================================== -->
+<section id="page-siswa-panen" class="page-section">
+  <div style="max-width:480px;margin:0 auto;background:var(--hijau-bg);min-height:calc(100vh - 46px);">
+    <div class="page-header"><span onclick="showPage('siswa-dashboard')">←</span><h2>🚜 Input Hasil Panen</h2></div>
+    <div class="content">
+      <div class="form-card" style="margin-bottom:1rem;">
+        <h4 style="color:var(--hijau-tua);margin-bottom:1rem;font-size:.9rem;">🌾 Catat Realisasi Panen</h4>
+        <div class="form-group-d"><label>Pilih Jadwal Panen</label><select><option>-- Pilih --</option><option>Kangkung – Lahan A1 (20 Mei 2025)</option></select></div>
+        <div class="form-group-d"><label>Tanggal Panen Aktual</label><input type="date" value="2025-05-05"></div>
+        <div class="form-group-d"><label>Hasil Panen (kg)</label><input type="number" step="0.1" placeholder="cth: 25.5"></div>
+        <div class="form-group-d"><label>Kualitas</label><select><option>A – Terbaik</option><option>B – Sedang</option><option>C – Kurang</option></select></div>
+        <div class="form-group-d"><label>Harga/kg (Rp, opsional)</label><input type="number" step="100"></div>
+        <div class="form-group-d"><label>Catatan</label><input type="text" placeholder="Opsional"></div>
+        <div class="form-actions"><button class="btn btn-kuning" style="width:100%;">💾 Catat Panen</button></div>
+      </div>
+      <h4 style="color:var(--hijau-tua);font-size:.85rem;font-weight:700;margin-bottom:.6rem;">📋 Riwayat Panen Saya</h4>
+      <div class="panen-card">
+        <div style="display:flex;justify-content:space-between;">
+          <div><div style="font-weight:700;font-size:.88rem;">Kangkung</div><div style="font-size:.75rem;color:var(--abu);">📍 Lahan A1 &bull; 🗓 03 Mei 2025</div><div style="font-size:.78rem;color:var(--hijau-utama);font-weight:600;margin-top:.25rem;">⚖️ 45.0 kg &bull; Kualitas A</div><div style="font-size:.75rem;color:var(--kuning-tua);font-weight:600;">💰 Rp 225.000</div></div>
+        </div>
+      </div>
+      <div class="panen-card">
+        <div><div style="font-weight:700;font-size:.88rem;">Bayam</div><div style="font-size:.75rem;color:var(--abu);">📍 Lahan B2 &bull; 🗓 28 Apr 2025</div><div style="font-size:.78rem;color:var(--hijau-utama);font-weight:600;margin-top:.25rem;">⚖️ 30.5 kg &bull; Kualitas B</div></div>
+      </div>
+    </div>
+    <nav class="mobile-nav">
+      <span class="mobile-nav-item" onclick="showPage('siswa-dashboard')"><span>🏠</span>Beranda</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-tanaman')"><span>🌱</span>Tanaman</span>
+      <span class="mobile-nav-item active" onclick="showPage('siswa-panen')"><span>🚜</span>Panen</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-jadwal')"><span>📅</span>Jadwal</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-login')"><span>🚪</span>Keluar</span>
+    </nav>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 15: JADWAL PANEN SISWA (siswa/jadwal/index.php)
+     ===================================================== -->
+<section id="page-siswa-jadwal" class="page-section">
+  <div style="max-width:480px;margin:0 auto;background:var(--hijau-bg);min-height:calc(100vh - 46px);">
+    <div class="page-header"><span onclick="showPage('siswa-dashboard')">←</span><h2>📅 Jadwal Panen Saya</h2></div>
+    <div class="content">
+      <h4 style="color:var(--hijau-tua);font-size:.85rem;font-weight:700;margin-bottom:.6rem;">⏳ Jadwal Mendatang (2)</h4>
+      <div class="jadwal-card" style="border-left:4px solid var(--hijau-utama);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div style="font-weight:700;font-size:.9rem;color:var(--gelap);">🌱 Kangkung</div>
+            <div style="font-size:.75rem;color:var(--abu);margin-top:.2rem;">📍 Lahan A1</div>
+            <div style="font-size:.75rem;color:var(--abu);">📆 Rencana: 20 Mei 2025</div>
+          </div>
+          <span style="background:var(--hijau-bg);color:var(--hijau-utama);border-radius:20px;padding:.2rem .65rem;font-size:.72rem;font-weight:700;">15 hari lagi</span>
+        </div>
+        <div style="margin-top:.6rem;"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--abu);margin-bottom:.25rem;"><span>Progress Pertumbuhan</span><span>75%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:75%"></div></div></div>
+        <div style="margin-top:.5rem;font-size:.75rem;color:var(--hijau-utama);font-weight:600;">⚖️ Perkiraan hasil: 50.0 kg</div>
+      </div>
+      <div class="jadwal-card" style="border-left:4px solid var(--hijau-utama);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div style="font-weight:700;font-size:.9rem;color:var(--gelap);">🌱 Bayam</div>
+            <div style="font-size:.75rem;color:var(--abu);margin-top:.2rem;">📍 Lahan B2</div>
+            <div style="font-size:.75rem;color:var(--abu);">📆 Rencana: 22 Mei 2025</div>
+          </div>
+          <span style="background:var(--hijau-bg);color:var(--hijau-utama);border-radius:20px;padding:.2rem .65rem;font-size:.72rem;font-weight:700;">17 hari lagi</span>
+        </div>
+        <div style="margin-top:.6rem;"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--abu);margin-bottom:.25rem;"><span>Progress Pertumbuhan</span><span>60%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:60%"></div></div></div>
+      </div>
+      <h4 style="color:var(--hijau-tua);font-size:.85rem;font-weight:700;margin:.75rem 0 .6rem;">✅ Sudah Dipanen (1)</h4>
+      <div class="jadwal-card" style="border-left:4px solid #1565c0;opacity:.75;">
+        <div style="font-weight:700;font-size:.88rem;">✔ Tomat</div>
+        <div style="font-size:.75rem;color:var(--abu);">📍 Lahan C1 &bull; 📆 15 Apr 2025</div>
+        <span class="badge-selesai" style="margin-top:.4rem;display:inline-block;">Selesai</span>
+      </div>
+    </div>
+    <nav class="mobile-nav">
+      <span class="mobile-nav-item" onclick="showPage('siswa-dashboard')"><span>🏠</span>Beranda</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-tanaman')"><span>🌱</span>Tanaman</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-panen')"><span>🚜</span>Panen</span>
+      <span class="mobile-nav-item active" onclick="showPage('siswa-jadwal')"><span>📅</span>Jadwal</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-login')"><span>🚪</span>Keluar</span>
+    </nav>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     HALAMAN 16: AKTIVITAS HARIAN SISWA (siswa/dashboard/aktivitas.php)
+     ===================================================== -->
+<section id="page-siswa-aktivitas" class="page-section">
+  <div style="max-width:480px;margin:0 auto;background:var(--hijau-bg);min-height:calc(100vh - 46px);">
+    <div class="page-header"><span onclick="showPage('siswa-dashboard')">←</span><h2>📝 Aktivitas Harian Kebun</h2></div>
+    <div class="content">
+      <div style="background:#e8f5e9;border:1px solid var(--hijau-muda);border-radius:8px;padding:.7rem;margin-bottom:1rem;color:var(--hijau-tua);font-size:.85rem;font-weight:600;">✅ Aktivitas berhasil dicatat!</div>
+      <button class="accordion-btn" onclick="toggleAccordion('formAktivitas','arrowAktivitas')">➕ Catat Aktivitas Baru <span id="arrowAktivitas">▼</span></button>
+      <div class="accordion-body" id="formAktivitas">
+        <div class="form-card" style="margin-bottom:1rem;">
+          <div class="form-group-d"><label>Tanggal</label><input type="date" value="2025-05-05"></div>
+          <div class="form-group-d"><label>Lahan (Opsional)</label><select><option>-- Pilih Lahan --</option><option>Lahan A1</option><option>Lahan B2</option></select></div>
+          <div class="form-group-d"><label>Jenis Aktivitas</label><select><option>-- Pilih --</option><option>Penyiraman</option><option>Pemupukan</option><option>Penyiangan</option><option>Pestisida/Fungisida</option><option>Pembumbunan</option><option>Pengamatan</option><option>Pemangkasan</option><option>Panen</option><option>Penanaman</option><option>Lainnya</option></select></div>
+          <div class="form-group-d"><label>Deskripsi / Keterangan</label><textarea rows="3" placeholder="Ceritakan kegiatan yang dilakukan..." style="width:100%;padding:.65rem .9rem;border:2px solid var(--hijau-terang);border-radius:var(--radius-sm);font-family:inherit;font-size:.88rem;background:var(--hijau-bg);resize:vertical;"></textarea></div>
+          <div class="form-actions"><button class="btn btn-hijau" style="width:100%;">💾 Simpan Aktivitas</button></div>
+        </div>
+      </div>
+      <h4 style="color:var(--hijau-tua);font-size:.85rem;font-weight:700;margin-bottom:.6rem;">📋 Riwayat Aktivitas (5)</h4>
+      <div class="ak-card"><div class="ak-dot">💧</div><div class="ak-body"><h4>Penyiraman</h4><div class="meta">📍 Lahan A1 &bull; 🗓 05 Mei 2025</div><div class="desc">"Menyiram kangkung pagi hari sebelum jam 8"</div></div></div>
+      <div class="ak-card"><div class="ak-dot">🧴</div><div class="ak-body"><h4>Pemupukan</h4><div class="meta">📍 Lahan B2 &bull; 🗓 04 Mei 2025</div><div class="desc">"Pupuk urea 2 kg untuk bayam"</div></div></div>
+      <div class="ak-card"><div class="ak-dot">🪚</div><div class="ak-body"><h4>Penyiangan</h4><div class="meta">📍 Lahan A1 &bull; 🗓 02 Mei 2025</div></div></div>
+      <div class="ak-card"><div class="ak-dot">🔍</div><div class="ak-body"><h4>Pengamatan</h4><div class="meta">📍 Lahan C1 &bull; 🗓 01 Mei 2025</div><div class="desc">"Tomat mulai berbunga, estimasi panen 3 minggu lagi"</div></div></div>
+      <div class="ak-card"><div class="ak-dot">💧</div><div class="ak-body"><h4>Penyiraman</h4><div class="meta">📍 Lahan B2 &bull; 🗓 30 Apr 2025</div></div></div>
+    </div>
+    <nav class="mobile-nav">
+      <span class="mobile-nav-item" onclick="showPage('siswa-dashboard')"><span>🏠</span>Beranda</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-tanaman')"><span>🌱</span>Tanaman</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-panen')"><span>🚜</span>Panen</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-jadwal')"><span>📅</span>Jadwal</span>
+      <span class="mobile-nav-item" onclick="showPage('siswa-login')"><span>🚪</span>Keluar</span>
+    </nav>
+  </div>
+</section>
+
+
+<script>
+// =====================================================
+//  PAGE SWITCHER
+// =====================================================
+function showPage(id) {
+  // Sembunyikan semua halaman
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.page-nav-btn').forEach(b => b.classList.remove('active'));
+  
+  // Tampilkan halaman yang dipilih
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  
+  // Tandai tombol aktif
+  const btns = document.querySelectorAll('.page-nav-btn');
+  btns.forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) {
+      b.classList.add('active');
+    }
+  });
+  
+  // Scroll ke atas
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  
+  // Inisialisasi chart jika laporan dibuka
+  if (id === 'admin-laporan') {
+    setTimeout(initChart, 100);
+  }
+}
+
+// =====================================================
+//  ACCORDION TOGGLE
+// =====================================================
+function toggleAccordion(bodyId, arrowId) {
+  const b = document.getElementById(bodyId);
+  const a = document.getElementById(arrowId);
+  if (b.classList.toggle('open')) { a.textContent = '▲'; } else { a.textContent = '▼'; }
+}
+
+// =====================================================
+//  CHART PANEN (Laporan)
+// =====================================================
+let chartInstance = null;
+function initChart() {
+  const canvas = document.getElementById('chartPanen');
+  if (!canvas) return;
+  if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+  const ctx = canvas.getContext('2d');
+  chartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
+      datasets: [{
+        label: 'Hasil Panen (kg)',
+        data: [0, 0, 45.5, 130, 145, 0, 0, 0, 0, 0, 0, 0],
+        backgroundColor: '#2e8b47',
+        borderColor: '#1a6b2f',
+        borderWidth: 1,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+
+// Inisialisasi chart jika halaman laporan sudah aktif saat load
+document.addEventListener('DOMContentLoaded', () => {
+  const active = document.querySelector('.page-section.active');
+  if (active && active.id === 'page-admin-laporan') initChart();
+});
+</script>
+</body>
+</html>
